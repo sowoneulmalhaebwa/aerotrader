@@ -1,38 +1,58 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12122d">
 <title>AeroTrader • Paper Wings</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#121930;color:#fffaea;font:17px/1.43 system-ui,sans-serif;--gold:#ffcf69;--teal:#81ead9;--ink:#192342;--line:#455477}
-main{max-width:850px;margin:auto;padding:14px 20px 24px}
-header,.bar,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{margin-bottom:12px}strong.logo{font:bold 23px monospace;color:var(--gold);letter-spacing:-1px}
-small,.micro,.tag,.clue,.board,summary{font: bold 13px/1.4 ui-monospace,monospace;letter-spacing:.045em}
-small,.micro,footer{color:#bec8e7}button{cursor:pointer;background:#2b375b;color:#fff9eb;border:1px solid #596a90;font:600 16px/1.35 system-ui,sans-serif;min-height:44px;padding:11px 15px;border-radius:6px;text-align:left}
-button:hover,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:1px;background:#344671}button.primary{background:var(--gold);color:var(--ink);border:1px solid var(--gold);text-align:center}
-button.ghost{font:bold 13px monospace;background:transparent;color:var(--teal);padding:7px 10px}
-canvas{width:100%;image-rendering:pixelated;display:block;background:var(--ink)}
-.frame{overflow:hidden;border-radius:10px;background:#202b4a;border:1px solid #3a4969}
-.bar{background:#111932;padding:9px 18px;color:var(--gold);font:bold 13px monospace}.tag{color:var(--teal);text-transform:uppercase}
-#page{padding:18px 22px 22px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(31px,5vw,46px);letter-spacing:-.045em;margin:3px 0 5px;line-height:1.1}h2{font-size:25px;letter-spacing:-.03em;line-height:1.2;margin:4px 0 10px}p{max-width:70ch}
-.options{display:grid;gap:8px;margin-top:12px}.duo{grid-template-columns:1fr 1fr}.clue,.board{background:#131b32;color:var(--gold);padding:10px 14px;margin:8px 0}.board{color:#f8f2da}.board div{display:flex;justify-content:space-between;padding:3px}.glow{color:var(--teal);outline:1px dashed var(--teal)}
-.key{font:bold 14px monospace;margin-right:12px;color:var(--gold)}
-footer{font:12px/1.4 system-ui,sans-serif;margin-top:12px}a{color:var(--teal)}.muted{color:#b8c8ea;font-size:14px}.stamp{color:var(--gold)}
-dialog{background:#182341;color:white;border:1px solid #526692;border-radius:12px;width:min(94%,680px);padding:18px;max-height:88dvh}
-dialog::backdrop{background:#050818cc}.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
-.card{min-height:137px;background:#f8efda;color:#182341;border:4px double #273453;padding:10px;font-size:14px;line-height:1.35;border-radius:6px}
-.card b{display:block;font-size:16px;margin:5px 0}.card small{font-size:11px;color:#33436a}.card.rare{background:linear-gradient(125deg,#f8bb76,#fff6c5,#b5dcf6,#edb5eb)}.locked{background:#253353;border:1px dashed #627194;color:#bac5dd}
-details{margin-top:15px}summary{cursor:pointer;color:var(--gold);padding:8px 0}
-@media(max-width:560px){main{padding:10px}#page{padding:15px}body{font-size:16px}.duo{grid-template-columns:1fr}.deck{grid-template-columns:1fr 1fr}.bar{padding:8px 10px;font-size:11px}.clue{font-size:12px}.logo{font-size:21px!important}button{padding:10px}footer{display:block}dialog{padding:12px}h2{font-size:22px}.card{font-size:13px;padding:7px;min-height:110px}.board{font-size:12px}}
-</style></head>
-<body><main>
-<header><strong class="logo">✈ AeroTrader</strong><button class="ghost" id="album"></button></header>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game/sprites.css">
+<link rel="stylesheet" href="game/style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="paper" viewBox="0 0 40 36"><path d="M1 14 39 1 26 34 15 24 8 30 9 21Z" fill="#ffbc40"/><path d="m1 14 38-13L9 21Z" fill="#ffe297"/><path d="M9 21 39 1 15 24 8 30Z" fill="#d77923"/><path d="M15 24 39 1 20 28Z" fill="#ffdc78"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="m1 3 3 1 3 5h3L6 1h3l8 8h4c4 0 4 5 0 5h-4l-8 9H6l4-9H7l-3 5-3 1 2-8Z"/></symbol>
+<symbol id="cards" viewBox="0 0 24 24"><rect x="8" y="5" width="13" height="16" rx="2"/><path d="M5 18 2 4l12-2M12 14l2-3 2 3-2 3z"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 4-8 12-8-8-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="wordmark" viewBox="0 0 62 7"><path fill="#70faff" d="M0 0h1v1h-1ZM1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM0 1h1v1h-1ZM4 1h1v1h-1ZM0 2h1v1h-1ZM4 2h1v1h-1ZM0 3h1v1h-1ZM1 3h1v1h-1ZM2 3h1v1h-1ZM3 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM0 6h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM10 3h1v1h-1ZM6 4h1v1h-1ZM10 4h1v1h-1ZM6 5h1v1h-1ZM10 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM12 1h1v1h-1ZM16 1h1v1h-1ZM12 2h1v1h-1ZM16 2h1v1h-1ZM12 3h1v1h-1ZM13 3h1v1h-1ZM14 3h1v1h-1ZM15 3h1v1h-1ZM12 4h1v1h-1ZM12 5h1v1h-1ZM12 6h1v1h-1ZM18 0h1v1h-1ZM19 0h1v1h-1ZM20 0h1v1h-1ZM21 0h1v1h-1ZM22 0h1v1h-1ZM18 1h1v1h-1ZM18 2h1v1h-1ZM18 3h1v1h-1ZM19 3h1v1h-1ZM20 3h1v1h-1ZM21 3h1v1h-1ZM18 4h1v1h-1ZM18 5h1v1h-1ZM18 6h1v1h-1ZM19 6h1v1h-1ZM20 6h1v1h-1ZM21 6h1v1h-1ZM22 6h1v1h-1ZM24 0h1v1h-1ZM25 0h1v1h-1ZM26 0h1v1h-1ZM27 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM25 3h1v1h-1ZM26 3h1v1h-1ZM27 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM24 5h1v1h-1ZM27 5h1v1h-1ZM24 6h1v1h-1ZM28 6h1v1h-1Z"/><path fill="#ffdc40" d="M33 0h1v1h-1ZM37 0h1v1h-1ZM33 1h1v1h-1ZM37 1h1v1h-1ZM33 2h1v1h-1ZM37 2h1v1h-1ZM33 3h1v1h-1ZM35 3h1v1h-1ZM37 3h1v1h-1ZM33 4h1v1h-1ZM35 4h1v1h-1ZM37 4h1v1h-1ZM33 5h1v1h-1ZM35 5h1v1h-1ZM37 5h1v1h-1ZM34 6h1v1h-1ZM36 6h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM41 0h1v1h-1ZM42 0h1v1h-1ZM43 0h1v1h-1ZM41 1h1v1h-1ZM41 2h1v1h-1ZM41 3h1v1h-1ZM41 4h1v1h-1ZM41 5h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM41 6h1v1h-1ZM42 6h1v1h-1ZM43 6h1v1h-1ZM45 0h1v1h-1ZM49 0h1v1h-1ZM45 1h1v1h-1ZM46 1h1v1h-1ZM49 1h1v1h-1ZM45 2h1v1h-1ZM46 2h1v1h-1ZM49 2h1v1h-1ZM45 3h1v1h-1ZM47 3h1v1h-1ZM49 3h1v1h-1ZM45 4h1v1h-1ZM48 4h1v1h-1ZM49 4h1v1h-1ZM45 5h1v1h-1ZM48 5h1v1h-1ZM49 5h1v1h-1ZM45 6h1v1h-1ZM49 6h1v1h-1ZM52 0h1v1h-1ZM53 0h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM51 1h1v1h-1ZM51 2h1v1h-1ZM51 3h1v1h-1ZM53 3h1v1h-1ZM54 3h1v1h-1ZM55 3h1v1h-1ZM51 4h1v1h-1ZM55 4h1v1h-1ZM51 5h1v1h-1ZM55 5h1v1h-1ZM52 6h1v1h-1ZM53 6h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM58 0h1v1h-1ZM59 0h1v1h-1ZM60 0h1v1h-1ZM61 0h1v1h-1ZM57 1h1v1h-1ZM57 2h1v1h-1ZM58 3h1v1h-1ZM59 3h1v1h-1ZM60 3h1v1h-1ZM61 4h1v1h-1ZM61 5h1v1h-1ZM57 6h1v1h-1ZM58 6h1v1h-1ZM59 6h1v1h-1ZM60 6h1v1h-1Z"/></symbol>
+</svg>
+<main>
+<header>
+<div class="brand"><svg><use href="#paper"/></svg>AeroTrader</div>
+<div class="route" aria-label="Bangkok to Singapore">BKK<span><svg><use href="#plane"/></svg></span>SIN</div>
+<div class="tools"><button id="album" aria-label="Open card album"><i class="sprite s-heart" aria-hidden="true"></i><span>Album</span><b id="count">0/9</b></button>
+<button class="graphic" id="menu" aria-label="Menu" aria-haspopup="dialog"><i class="sprite s-menu"></i></button></div>
+</header>
 <div class="frame">
-<canvas width="320" height="100" role="img" aria-label="A pixel-art view of the Bangkok airport terminal"></canvas>
-<div class="bar"><span id="route"></span><span id="score"></span></div>
-<section id="page" aria-live="polite"></section></div>
-<footer><span>Fictional flight · BKK international departure · Local story prototype</span><button id="restart" class="ghost">Start over</button></footer>
-<dialog id="book"><div class="row"><h2>Card album</h2><button class="ghost" onclick="book.close()">Close ×</button></div><div id="collection"></div></dialog>
+<div id="view"><canvas id="scene" width="540" height="178" role="img" aria-label="A pixel-art view of the Bangkok airport at sunset"></canvas></div>
+<div id="trip" hidden><strong id="route"></strong><div id="progress" aria-hidden="true"><i class="sprite s-bar"></i><i class="sprite s-bar" id="completion"></i></div><b id="score"></b></div>
+<section id="page" aria-live="polite" aria-atomic="true"></section>
+</div>
+<footer><span class="location"><svg class="line"><use href="#pin"/></svg>Suvarnabhumi Airport<span class="city">, Bangkok</span></span><span id="keys"></span>
+<button id="full" aria-label="Full screen" title="Full screen" hidden><svg class="line"><use href="#expand"/></svg></button></footer>
 </main>
-<script src="game/story.js"></script><script src="game/art.js"></script><script src="game/play.js"></script></body></html>
+<dialog id="settings" aria-labelledby="menuTitle">
+<div class="dialogHead"><h2 id="menuTitle">Menu</h2><button class="graphic" id="closeMenu" aria-label="Close menu"><i class="sprite s-close"></i></button></div>
+<button class="option" id="resume"><i class="sprite s-play"></i>Back to game</button>
+<button class="option" id="motion"><i class="sprite s-pause"></i><span id="motionText">Pause animation</span></button>
+<button class="option" id="openBook"><i class="sprite s-heart"></i>Card album</button>
+<button class="option" id="restart" hidden><svg class="line"><use href="#reset"/></svg>Start over</button>
+</dialog>
+<dialog id="book" aria-labelledby="albumTitle">
+<div class="dialogHead"><div><div class="eyebrow">AEROTRADER &nbsp; / &nbsp; BKK – SIN</div><h2 id="albumTitle">Card album</h2></div>
+<button id="closeBook" class="graphic" aria-label="Close card album"><i class="sprite s-close"></i></button></div>
+<div id="collection"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="startTitle"><h2 id="startTitle">Start over?</h2><p>Your cards will stay in the album. Your current flight will restart.</p>
+<div class="confirmButtons"><button id="cancel" autofocus>Keep playing</button><button id="yes">Start over</button></div></dialog>
+<script src="game/story.js"></script>
+<script src="game/art.js"></script>
+<script src="game/play.js"></script>
+</body>
+</html>
