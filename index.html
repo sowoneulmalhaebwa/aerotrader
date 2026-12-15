@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12122d">
-<title>AeroTrader • Paper Wings</title>
+<title>AeroTrader • Stories</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="game/sprites.css">
 <link rel="stylesheet" href="game/style.css">
+<link rel="stylesheet" href="game/series.css">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,7 +30,9 @@
 <div class="tools"><button id="album" aria-label="Open card album"><i class="sprite s-heart" aria-hidden="true"></i><span>Album</span><b id="count">0/9</b></button>
 <button class="graphic" id="menu" aria-label="Menu" aria-haspopup="dialog"><i class="sprite s-menu"></i></button></div>
 </header>
-<div class="frame">
+<div class="seriesBar"><button id="back" hidden>‹ All stories</button><span id="chapter"></span><span id="unlock"></span></div>
+<section id="hub" aria-label="Choose a story"></section>
+<div class="frame" hidden>
 <div id="view"><canvas id="scene" width="540" height="178" role="img" aria-label="A pixel-art view of the Bangkok airport at sunset"></canvas></div>
 <div id="trip" hidden><strong id="route"></strong><div id="progress" aria-hidden="true"><i class="sprite s-bar"></i><i class="sprite s-bar" id="completion"></i></div><b id="score"></b></div>
 <section id="page" aria-live="polite" aria-atomic="true"></section>
@@ -42,10 +45,11 @@
 <button class="option" id="resume"><i class="sprite s-play"></i>Back to game</button>
 <button class="option" id="motion"><i class="sprite s-pause"></i><span id="motionText">Pause animation</span></button>
 <button class="option" id="openBook"><i class="sprite s-heart"></i>Card album</button>
+<button class="option" id="allStories">All stories</button>
 <button class="option" id="restart" hidden><svg class="line"><use href="#reset"/></svg>Start over</button>
 </dialog>
 <dialog id="book" aria-labelledby="albumTitle">
-<div class="dialogHead"><div><div class="eyebrow">AEROTRADER &nbsp; / &nbsp; BKK – SIN</div><h2 id="albumTitle">Card album</h2></div>
+<div class="dialogHead"><div><div class="eyebrow">AEROTRADER &nbsp; / &nbsp; ALL ROUTES</div><h2 id="albumTitle">Card album</h2></div>
 <button id="closeBook" class="graphic" aria-label="Close card album"><i class="sprite s-close"></i></button></div>
 <div id="collection"></div>
 </dialog>
@@ -53,6 +57,12 @@
 <div class="confirmButtons"><button id="cancel" autofocus>Keep playing</button><button id="yes">Start over</button></div></dialog>
 <script src="game/story.js"></script>
 <script src="game/art.js"></script>
+<script src="game/stories/routes.js"></script>
+<script src="game/stories/lion.js"></script>
+<script src="game/stories/north.js"></script>
+<script src="game/stories/christmas.js"></script>
+<script src="game/stories/lounge.js"></script>
+<script src="game/series-art.js"></script>
 <script src="game/play.js"></script>
 </body>
 </html>
