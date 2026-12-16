@@ -1,5 +1,5 @@
 # aerotrader
-a KUB Chain-based airport visual novel/trading card game
+A KUB Chain-based airport visual novel/trading card game development project
 
 **[Playtest AeroTrader on GitHub Pages](https://sowoneulmalhaebwa.github.io/aerotrader/)**
 
