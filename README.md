@@ -1,6 +1,8 @@
 # aerotrader
 a KUB Chain-based airport visual novel/trading card game
 
+**[Playtest AeroTrader on GitHub Pages](https://sowoneulmalhaebwa.github.io/aerotrader/)**
+
 ## Story and card guide
 
 [Read the six-story guide](docs/story-and-card-guide.md) · [Open the illustrated PDF](docs/story-and-card-guide.pdf)
