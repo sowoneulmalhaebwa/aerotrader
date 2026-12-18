@@ -15,3 +15,7 @@ Each site saves progress separately in your browser. Cards and story progress do
 [Read the six-story guide](docs/story-and-card-guide.md) · [Open the illustrated PDF](docs/story-and-card-guide.pdf)
 
 Find every card, trade outcome, sequel requirement and boss reward. Both guides include spoilers and a playtest checklist.
+
+## Development plans
+
+[Read the consolidation proposal](docs/consolidation-plan.md) for the six-story game and Joe’s KUB Chain wallet integration. It covers card ownership, save compatibility, proposed milestones and playtests.
